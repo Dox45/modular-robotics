@@ -1,0 +1,67 @@
+<mujoco model="gemma_robotics_drawer">
+  <include file="panda.xml"/>
+
+  <option timestep="0.002" iterations="60" integrator="implicitfast" impratio="10" gravity="0 0 -9.81"/>
+
+  <visual>
+    <headlight diffuse="0.78 0.78 0.80" ambient="0.38 0.38 0.40" specular="0.22 0.22 0.22"/>
+    <rgba haze="0.015 0.015 0.02 1"/>
+    <quality shadowsize="2048"/>
+    <global offwidth="960" offheight="540"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.08 0.08 0.09" rgb2="0.01 0.01 0.01" width="512" height="512"/>
+    <texture type="2d" name="studio_grid" builtin="checker" mark="edge"
+      rgb1="0.06 0.06 0.07" rgb2="0.04 0.04 0.05" markrgb="0.18 0.18 0.2" width="300" height="300"/>
+    <material name="studio_floor" texture="studio_grid" texuniform="true" texrepeat="10 10" reflectance="0.12"/>
+    <material name="cabinet_mat" rgba="0.24 0.25 0.28 1" specular="0.25" shininess="0.35"/>
+    <material name="drawer_mat" rgba="0.38 0.40 0.44 1" specular="0.3" shininess="0.4"/>
+    <material name="handle_mat" rgba="0.94 0.94 0.96 1" specular="0.7" shininess="0.8"/>
+    <material name="gold_mat" rgba="0.94 0.74 0.14 1" specular="0.65" shininess="0.75"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.8 -0.8 2.2" dir="-0.3 0.3 -1" diffuse="0.95 0.95 0.95" specular="0.35 0.35 0.35" castshadow="true"/>
+    <light pos="-0.6 1.0 1.8" dir="0.3 -0.4 -1" diffuse="0.45 0.45 0.5" castshadow="false"/>
+
+    <camera name="front_cam" pos="1.82 -0.86 1.08" xyaxes="0.46 0.89 0.0 -0.37 0.19 0.91" fovy="46"/>
+    <camera name="overhead_cam" pos="0.44 0.0 2.02" xyaxes="0 1 0 -1 0 0" fovy="46"/>
+    <camera name="side_cam" pos="0.45 -1.82 0.96" xyaxes="1 0 0 0 0.30 0.95" fovy="46"/>
+
+    <geom name="floor" size="0 0 0.05" type="plane" material="studio_floor"
+      friction="1.2 0.02 0.01" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+
+    <!-- Articulated Tabletop Cabinet with Prismatic Slide Drawer -->
+    <body name="cabinet" pos="0.54 0.24 0.0">
+      <geom name="cab_back" type="box" size="0.11 0.012 0.075" pos="0 0.105 0.075" material="cabinet_mat"/>
+      <geom name="cab_left" type="box" size="0.012 0.105 0.075" pos="-0.11 0 0.075" material="cabinet_mat"/>
+      <geom name="cab_right" type="box" size="0.012 0.105 0.075" pos="0.11 0 0.075" material="cabinet_mat"/>
+      <geom name="cab_top" type="box" size="0.122 0.115 0.012" pos="0 0 0.145" material="cabinet_mat"/>
+
+      <!-- Sliding Drawer (pulls open toward -Y by up to 0.18m) -->
+      <body name="drawer_tray" pos="0 0 0.015">
+        <joint name="drawer_slide" type="slide" axis="0 -1 0" range="0 0.18" damping="1.8" frictionloss="0.05"/>
+        <geom name="dr_base" type="box" size="0.092 0.095 0.010" pos="0 0 0.010" material="drawer_mat"
+          friction="1.5 0.02 0.01" solref="0.004 1"/>
+        <geom name="dr_front" type="box" size="0.095 0.010 0.042" pos="0 -0.095 0.042" material="drawer_mat"/>
+        <geom name="dr_back" type="box" size="0.095 0.010 0.042" pos="0 0.095 0.042" material="drawer_mat"/>
+        <geom name="dr_left" type="box" size="0.010 0.095 0.042" pos="-0.092 0 0.042" material="drawer_mat"/>
+        <geom name="dr_right" type="box" size="0.010 0.095 0.042" pos="0.092 0 0.042" material="drawer_mat"/>
+        <!-- Graspable Drawer Handle -->
+        <body name="drawer_handle" pos="0 -0.125 0.046">
+          <geom name="handle_bar" type="box" size="0.022 0.016 0.016" material="handle_mat"
+            friction="3.0 0.05 0.02" condim="6" solref="0.004 1"/>
+        </body>
+      </body>
+    </body>
+
+    <!-- Target Gold Cube to store inside the drawer -->
+    <body name="gold_cube" pos="0.44 -0.16 0.0225">
+      <freejoint name="gold_cube_joint"/>
+      <geom name="gold_cube_geom" type="box" size="0.022 0.022 0.022" material="gold_mat"
+        mass="0.028" friction="3.0 0.05 0.02" condim="6" solref="0.004 1"/>
+    </body>
+  </worldbody>
+</mujoco>
+

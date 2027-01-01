@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.env
+.env.*
+backend/.venv
+**/__pycache__
+*.pyc
+*.log
+backend/data/panda_episodes
+backend/data/agent_memory.json
+

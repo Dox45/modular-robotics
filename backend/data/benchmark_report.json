@@ -1,0 +1,248 @@
+{
+  "timestamp": 1798813615,
+  "num_trials": 5,
+  "student_model": "gemma-4-26b-a4b-it",
+  "skill_name": "Pick Red Cube to Target Bin",
+  "layouts": [
+    [
+      0.407,
+      -0.099
+    ],
+    [
+      0.392,
+      -0.136
+    ],
+    [
+      0.455,
+      0.015
+    ],
+    [
+      0.419,
+      -0.173
+    ],
+    [
+      0.485,
+      -0.148
+    ]
+  ],
+  "summary": [
+    {
+      "condition": "gemma_zero_shot",
+      "label": "Gemma 0-Shot (No Skill Card)",
+      "vision_calls": 0,
+      "trials": 5,
+      "successes": 0,
+      "success_rate_pct": 0.0,
+      "slips_induced": 0,
+      "slips_recovered": 0,
+      "recovery_rate_pct": null,
+      "mean_latency_ms": 60313
+    },
+    {
+      "condition": "gemma_distilled",
+      "label": "Gemma + Distilled Skill Card",
+      "vision_calls": 0,
+      "trials": 5,
+      "successes": 5,
+      "success_rate_pct": 100.0,
+      "slips_induced": 0,
+      "slips_recovered": 0,
+      "recovery_rate_pct": null,
+      "mean_latency_ms": 72301
+    },
+    {
+      "condition": "full_recovery",
+      "label": "Full System (+ Constraints & Recovery)",
+      "vision_calls": 0,
+      "trials": 5,
+      "successes": 3,
+      "success_rate_pct": 60.0,
+      "slips_induced": 3,
+      "slips_recovered": 1,
+      "recovery_rate_pct": 33.3,
+      "mean_latency_ms": 110998
+    }
+  ],
+  "trials": [
+    {
+      "condition": "gemma_zero_shot",
+      "trial": 1,
+      "cube_xy": [
+        0.407,
+        -0.099
+      ],
+      "succeeded": false,
+      "recovered": false,
+      "latency_ms": 72214,
+      "error": null
+    },
+    {
+      "condition": "gemma_zero_shot",
+      "trial": 2,
+      "cube_xy": [
+        0.392,
+        -0.136
+      ],
+      "succeeded": false,
+      "recovered": false,
+      "latency_ms": 78128,
+      "error": null
+    },
+    {
+      "condition": "gemma_zero_shot",
+      "trial": 3,
+      "cube_xy": [
+        0.455,
+        0.015
+      ],
+      "succeeded": false,
+      "recovered": false,
+      "latency_ms": 54047,
+      "error": null
+    },
+    {
+      "condition": "gemma_zero_shot",
+      "trial": 4,
+      "cube_xy": [
+        0.419,
+        -0.173
+      ],
+      "succeeded": false,
+      "recovered": false,
+      "latency_ms": 49999,
+      "error": null
+    },
+    {
+      "condition": "gemma_zero_shot",
+      "trial": 5,
+      "cube_xy": [
+        0.485,
+        -0.148
+      ],
+      "succeeded": false,
+      "recovered": false,
+      "latency_ms": 47175,
+      "error": null
+    },
+    {
+      "condition": "gemma_distilled",
+      "trial": 1,
+      "cube_xy": [
+        0.407,
+        -0.099
+      ],
+      "succeeded": true,
+      "recovered": false,
+      "latency_ms": 64398,
+      "error": null
+    },
+    {
+      "condition": "gemma_distilled",
+      "trial": 2,
+      "cube_xy": [
+        0.392,
+        -0.136
+      ],
+      "succeeded": true,
+      "recovered": false,
+      "latency_ms": 76106,
+      "error": null
+    },
+    {
+      "condition": "gemma_distilled",
+      "trial": 3,
+      "cube_xy": [
+        0.455,
+        0.015
+      ],
+      "succeeded": true,
+      "recovered": false,
+      "latency_ms": 85068,
+      "error": null
+    },
+    {
+      "condition": "gemma_distilled",
+      "trial": 4,
+      "cube_xy": [
+        0.419,
+        -0.173
+      ],
+      "succeeded": true,
+      "recovered": false,
+      "latency_ms": 71381,
+      "error": null
+    },
+    {
+      "condition": "gemma_distilled",
+      "trial": 5,
+      "cube_xy": [
+        0.485,
+        -0.148
+      ],
+      "succeeded": true,
+      "recovered": false,
+      "latency_ms": 64553,
+      "error": null
+    },
+    {
+      "condition": "full_recovery",
+      "trial": 1,
+      "cube_xy": [
+        0.407,
+        -0.099
+      ],
+      "succeeded": false,
+      "recovered": false,
+      "latency_ms": 138732,
+      "error": null
+    },
+    {
+      "condition": "full_recovery",
+      "trial": 2,
+      "cube_xy": [
+        0.392,
+        -0.136
+      ],
+      "succeeded": true,
+      "recovered": false,
+      "latency_ms": 86382,
+      "error": null
+    },
+    {
+      "condition": "full_recovery",
+      "trial": 3,
+      "cube_xy": [
+        0.455,
+        0.015
+      ],
+      "succeeded": false,
+      "recovered": false,
+      "latency_ms": 132037,
+      "error": null
+    },
+    {
+      "condition": "full_recovery",
+      "trial": 4,
+      "cube_xy": [
+        0.419,
+        -0.173
+      ],
+      "succeeded": true,
+      "recovered": false,
+      "latency_ms": 58085,
+      "error": null
+    },
+    {
+      "condition": "full_recovery",
+      "trial": 5,
+      "cube_xy": [
+        0.485,
+        -0.148
+      ],
+      "succeeded": true,
+      "recovered": true,
+      "latency_ms": 139755,
+      "error": null
+    }
+  ]
+}

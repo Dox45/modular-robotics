@@ -1,0 +1,70 @@
+<mujoco model="gemma_robotics_cloth_fold">
+  <include file="panda.xml"/>
+
+  <option timestep="0.002" iterations="60" integrator="implicitfast" impratio="10" gravity="0 0 -9.81"/>
+
+  <visual>
+    <headlight diffuse="0.78 0.78 0.80" ambient="0.40 0.40 0.42" specular="0.20 0.20 0.20"/>
+    <rgba haze="0.015 0.015 0.02 1"/>
+    <quality shadowsize="2048"/>
+    <global offwidth="960" offheight="540"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.08 0.08 0.09" rgb2="0.01 0.01 0.01" width="512" height="512"/>
+    <texture type="2d" name="studio_grid" builtin="checker" mark="edge"
+      rgb1="0.06 0.06 0.07" rgb2="0.04 0.04 0.05" markrgb="0.18 0.18 0.2" width="300" height="300"/>
+    <material name="studio_floor" texture="studio_grid" texuniform="true" texrepeat="10 10" reflectance="0.12"/>
+    <material name="cloth_a" rgba="0.88 0.88 0.90 1" specular="0.08" shininess="0.1"/>
+    <material name="cloth_b" rgba="0.68 0.70 0.74 1" specular="0.08" shininess="0.1"/>
+    <material name="cloth_tab" rgba="0.92 0.25 0.25 1" specular="0.15" shininess="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.8 -0.8 2.2" dir="-0.3 0.3 -1" diffuse="0.95 0.95 0.95" specular="0.3 0.3 0.3" castshadow="true"/>
+    <light pos="-0.6 1.0 1.8" dir="0.3 -0.4 -1" diffuse="0.45 0.45 0.5" castshadow="false"/>
+
+    <camera name="front_cam" pos="1.82 -0.86 1.08" xyaxes="0.46 0.89 0.0 -0.37 0.19 0.91" fovy="46"/>
+    <camera name="overhead_cam" pos="0.44 0.0 1.95" xyaxes="0 1 0 -1 0 0" fovy="46"/>
+    <camera name="side_cam" pos="0.45 -1.82 0.96" xyaxes="1 0 0 0 0.30 0.95" fovy="46"/>
+
+    <geom name="floor" size="0 0 0.05" type="plane" material="studio_floor"
+      friction="1.4 0.02 0.01" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+
+    <!-- Articulated Flexible Cloth / Towel (4 hinged fabric panels that realistically bend & fold in half) -->
+    <body name="cloth_base" pos="0.46 0.12 0.008">
+      <freejoint name="cloth_root_joint"/>
+      <!-- Panel 1 (anchor half) -->
+      <geom name="cloth_p1" type="box" size="0.11 0.055 0.006" pos="0 0 0" material="cloth_a"
+        mass="0.045" friction="1.8 0.02 0.01" solref="0.005 1"/>
+
+      <!-- Panel 2 -->
+      <body name="cloth_panel_2" pos="0 -0.112 0">
+        <joint name="cloth_hinge_1" type="hinge" axis="1 0 0" pos="0 0.056 0"
+          range="-175 175" damping="0.04" stiffness="0.015"/>
+        <geom name="cloth_p2" type="box" size="0.11 0.055 0.006" pos="0 0 0" material="cloth_b"
+          mass="0.022" friction="1.4 0.02 0.01" solref="0.005 1"/>
+
+        <!-- Panel 3 -->
+        <body name="cloth_panel_3" pos="0 -0.112 0">
+          <joint name="cloth_hinge_2" type="hinge" axis="1 0 0" pos="0 0.056 0"
+            range="-175 175" damping="0.04" stiffness="0.015"/>
+          <geom name="cloth_p3" type="box" size="0.11 0.055 0.006" pos="0 0 0" material="cloth_a"
+            mass="0.020" friction="1.4 0.02 0.01" solref="0.005 1"/>
+
+          <!-- Panel 4 (graspable leading edge with red pinch tab) -->
+          <body name="cloth_edge" pos="0 -0.112 0">
+            <joint name="cloth_hinge_3" type="hinge" axis="1 0 0" pos="0 0.056 0"
+              range="-175 175" damping="0.03" stiffness="0.01"/>
+            <geom name="cloth_p4" type="box" size="0.11 0.055 0.006" pos="0 0 0" material="cloth_b"
+              mass="0.016" friction="2.2 0.04 0.02" solref="0.005 1"/>
+            <!-- Raised pinchable hem/tab so the Panda parallel fingers get a crisp physical grasp -->
+            <geom name="cloth_grasp_tab" type="box" size="0.020 0.020 0.016" pos="0 -0.025 0.014"
+              material="cloth_tab" mass="0.012" friction="3.2 0.05 0.02" condim="6" solref="0.004 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
+

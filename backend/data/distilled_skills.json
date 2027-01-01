@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "video-skill-1798808962441",
+    "name": "Stack Container on Jar",
+    "task_id": "custom_video",
+    "instruction": "The human picks up a square plastic container with a yellow lid and places it on top of a larger cylindrical jar.",
+    "description": "Pick up the square container with a yellow lid and place it directly on top of the cylindrical jar.",
+    "human_video_summary": "The human picks up a square plastic container with a yellow lid and places it on top of a larger cylindrical jar.",
+    "scene_spec": {
+      "include_bin": false,
+      "bin_pos": [
+        0.48,
+        0.24
+      ],
+      "objects": [
+        {
+          "name": "cylindrical_jar",
+          "shape": "cylinder",
+          "size": [
+            0.035,
+            0.05
+          ],
+          "color": [
+            0.95,
+            0.9,
+            0.85,
+            1.0
+          ],
+          "pos": [
+            0.45,
+            -0.1,
+            0.05
+          ],
+          "mass": 0.05,
+          "movable": false
+        },
+        {
+          "name": "square_container",
+          "shape": "box",
+          "size": [
+            0.025,
+            0.025,
+            0.04
+          ],
+          "color": [
+            0.95,
+            0.6,
+            0.1,
+            1.0
+          ],
+          "pos": [
+            0.45,
+            0.1,
+            0.04
+          ],
+          "mass": 0.03,
+          "movable": true
+        }
+      ]
+    },
+    "gemini_waypoints": [
+      {
+        "xyz": [
+          0.45,
+          0.1,
+          0.18
+        ],
+        "gripper": "open",
+        "hold": 6,
+        "label": "Approach"
+      },
+      {
+        "xyz": [
+          0.45,
+          0.1,
+          0.043
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "label": "Descend"
+      },
+      {
+        "xyz": [
+          0.45,
+          0.1,
+          0.043
+        ],
+        "gripper": "closed",
+        "hold": 22,
+        "label": "Grasp"
+      },
+      {
+        "xyz": [
+          0.45,
+          0.1,
+          0.26
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "label": "Lift"
+      },
+      {
+        "xyz": [
+          0.45,
+          -0.1,
+          0.26
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "label": "Move to target"
+      },
+      {
+        "xyz": [
+          0.45,
+          -0.1,
+          0.11
+        ],
+        "gripper": "closed",
+        "hold": 10,
+        "label": "Place on top"
+      },
+      {
+        "xyz": [
+          0.45,
+          -0.1,
+          0.11
+        ],
+        "gripper": "open",
+        "hold": 12,
+        "label": "Release"
+      },
+      {
+        "xyz": [
+          0.45,
+          -0.1,
+          0.26
+        ],
+        "gripper": "open",
+        "hold": 6,
+        "label": "Retreat"
+      }
+    ],
+    "target_object": "square_container",
+    "destination": "cylindrical_jar",
+    "relative_phases": [
+      {
+        "phase": "approach",
+        "ref": "square_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "gripper": "open",
+        "hold": 6,
+        "note": "Hover above container"
+      },
+      {
+        "phase": "descend",
+        "ref": "square_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "note": "Lower fingers around container"
+      },
+      {
+        "phase": "grasp",
+        "ref": "square_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "closed",
+        "hold": 22,
+        "note": "Firm grasp"
+      },
+      {
+        "phase": "lift",
+        "ref": "square_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "note": "Lift clear"
+      },
+      {
+        "phase": "move_to_target",
+        "ref": "cylindrical_jar",
+        "offset": [
+          0.0,
+          0.0,
+          0.21
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "note": "Transport above target jar"
+      },
+      {
+        "phase": "place",
+        "ref": "cylindrical_jar",
+        "offset": [
+          0.0,
+          0.0,
+          0.06
+        ],
+        "gripper": "closed",
+        "hold": 10,
+        "note": "Lower onto jar top"
+      },
+      {
+        "phase": "release",
+        "ref": "cylindrical_jar",
+        "offset": [
+          0.0,
+          0.0,
+          0.06
+        ],
+        "gripper": "open",
+        "hold": 12,
+        "note": "Release container"
+      }
+    ],
+    "generalization_rule": "Maintain relative offset vectors from the container and target jar positions regardless of their absolute tabletop coordinates.",
+    "constraints": [
+      {
+        "op": "z_above",
+        "object": "square_container",
+        "value": 0.14
+      },
+      {
+        "op": "gripper_state",
+        "object": "square_container",
+        "value": "closed"
+      }
+    ],
+    "teacher_model": "gemini-2.5-flash",
+    "teacher_latency_ms": 6733,
+    "source_type": "real_world_video",
+    "created_at": 1798808962
+  },
+  {
+    "id": "video-skill-1798808821541",
+    "name": "Stack Spice Jar on Container",
+    "task_id": "custom_video",
+    "instruction": "The human picks up a square plastic container filled with red powder and places it on top of another jar.",
+    "description": "Pick up the square container and place it onto the jar below.",
+    "human_video_summary": "The human picks up a square plastic container filled with red powder and places it on top of another jar.",
+    "scene_spec": {
+      "include_bin": false,
+      "bin_pos": [
+        0.48,
+        0.24
+      ],
+      "objects": [
+        {
+          "name": "base_jar",
+          "shape": "cylinder",
+          "size": [
+            0.045,
+            0.05
+          ],
+          "color": [
+            0.9,
+            0.9,
+            0.9,
+            1.0
+          ],
+          "pos": [
+            0.48,
+            0.0,
+            0.05
+          ],
+          "mass": 0.2,
+          "movable": false
+        },
+        {
+          "name": "spice_container",
+          "shape": "box",
+          "size": [
+            0.026,
+            0.026,
+            0.04
+          ],
+          "color": [
+            0.8,
+            0.4,
+            0.1,
+            1.0
+          ],
+          "pos": [
+            0.48,
+            -0.16,
+            0.04
+          ],
+          "mass": 0.08,
+          "movable": true
+        }
+      ]
+    },
+    "gemini_waypoints": [
+      {
+        "xyz": [
+          0.48,
+          -0.16,
+          0.18
+        ],
+        "gripper": "open",
+        "hold": 6,
+        "label": "Approach spice container"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.16,
+          0.043
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "label": "Descend to container"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.16,
+          0.043
+        ],
+        "gripper": "closed",
+        "hold": 22,
+        "label": "Grasp container"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.16,
+          0.26
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "label": "Lift container"
+      },
+      {
+        "xyz": [
+          0.48,
+          0.0,
+          0.26
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "label": "Move above base jar"
+      },
+      {
+        "xyz": [
+          0.48,
+          0.0,
+          0.14
+        ],
+        "gripper": "open",
+        "hold": 15,
+        "label": "Place on base jar"
+      }
+    ],
+    "target_object": "spice_container",
+    "destination": "base_jar",
+    "relative_phases": [
+      {
+        "phase": "approach",
+        "ref": "spice_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "gripper": "open",
+        "hold": 6,
+        "note": "Hover above spice container"
+      },
+      {
+        "phase": "descend",
+        "ref": "spice_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "note": "Lower gripper around container"
+      },
+      {
+        "phase": "grasp",
+        "ref": "spice_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "closed",
+        "hold": 22,
+        "note": "Secure grip on container"
+      },
+      {
+        "phase": "lift",
+        "ref": "spice_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "note": "Lift container clear"
+      },
+      {
+        "phase": "move_to_target",
+        "ref": "base_jar",
+        "offset": [
+          0.0,
+          0.0,
+          0.21
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "note": "Align over base jar"
+      },
+      {
+        "phase": "place",
+        "ref": "base_jar",
+        "offset": [
+          0.0,
+          0.0,
+          0.09
+        ],
+        "gripper": "open",
+        "hold": 15,
+        "note": "Release container onto base jar"
+      }
+    ],
+    "generalization_rule": "Maintain relative offsets from the spice container and base jar regardless of their tabletop positions.",
+    "constraints": [
+      {
+        "op": "z_above",
+        "object": "spice_container",
+        "value": 0.04
+      },
+      {
+        "op": "gripper_state",
+        "object": "spice_container",
+        "value": "closed"
+      }
+    ],
+    "teacher_model": "gemini-2.5-flash",
+    "teacher_latency_ms": 7800,
+    "source_type": "real_world_video",
+    "created_at": 1798808821
+  },
+  {
+    "id": "video-skill-1798805873706",
+    "name": "Dummy Hand Movement Task",
+    "task_id": "custom_video",
+    "instruction": "A person shows their hand and fingers moving.",
+    "description": "Dummy task replicating hand movement with a default red cube.",
+    "human_video_summary": "A person shows their hand and fingers moving.",
+    "scene_spec": {
+      "include_bin": true,
+      "bin_pos": [
+        0.48,
+        0.24
+      ],
+      "objects": [
+        {
+          "name": "red_cube",
+          "shape": "box",
+          "size": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "color": [
+            0.9,
+            0.2,
+            0.2,
+            1.0
+          ],
+          "pos": [
+            0.48,
+            -0.14,
+            0.02
+          ],
+          "mass": 0.05,
+          "movable": true
+        }
+      ]
+    },
+    "gemini_waypoints": [
+      {
+        "xyz": [
+          0.48,
+          -0.14,
+          0.16
+        ],
+        "gripper": "open",
+        "hold": 6,
+        "label": "Approach"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.14,
+          0.023
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "label": "Descend"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.14,
+          0.023
+        ],
+        "gripper": "closed",
+        "hold": 22,
+        "label": "Grasp"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.14,
+          0.26
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "label": "Lift"
+      },
+      {
+        "xyz": [
+          0.48,
+          0.24,
+          0.26
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "label": "Move to Bin"
+      },
+      {
+        "xyz": [
+          0.48,
+          0.24,
+          0.15
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "label": "Release"
+      }
+    ],
+    "target_object": "red_cube",
+    "destination": "target_bin",
+    "relative_phases": [
+      {
+        "phase": "approach",
+        "ref": "red_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "gripper": "open",
+        "hold": 4,
+        "note": "Hover above object"
+      },
+      {
+        "phase": "descend",
+        "ref": "red_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "open",
+        "hold": 8,
+        "note": "Lower fingers around object"
+      },
+      {
+        "phase": "grasp",
+        "ref": "red_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "closed",
+        "hold": 22,
+        "note": "Firm grasp"
+      },
+      {
+        "phase": "lift",
+        "ref": "red_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.24
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "note": "Lift clear"
+      }
+    ],
+    "generalization_rule": "Maintain relative offsets from the red cube's current coordinates for all pick-and-place waypoints.",
+    "constraints": [
+      {
+        "op": "z_above",
+        "object": "red_cube",
+        "value": 0.14
+      }
+    ],
+    "teacher_model": "gemini-2.5-flash",
+    "teacher_latency_ms": 11718,
+    "source_type": "real_world_video",
+    "created_at": 1798805873
+  },
+  {
+    "id": "video-skill-1798805306123",
+    "name": "Pick and Place Container",
+    "task_id": "custom_video",
+    "instruction": "The human lifts a blue-and-white plastic container off of a cylindrical base jar and places it next to the jar on the floor.",
+    "description": "Pick up a plastic container from a base cylinder and place it down on the table.",
+    "human_video_summary": "The human lifts a blue-and-white plastic container off of a cylindrical base jar and places it next to the jar on the floor.",
+    "scene_spec": {
+      "include_bin": false,
+      "bin_pos": [
+        0.48,
+        0.24
+      ],
+      "objects": [
+        {
+          "name": "base_cylinder",
+          "shape": "cylinder",
+          "size": [
+            0.035,
+            0.05
+          ],
+          "color": [
+            0.6,
+            0.45,
+            0.3,
+            1.0
+          ],
+          "pos": [
+            0.48,
+            0.0,
+            0.05
+          ],
+          "mass": 0.05,
+          "movable": false
+        },
+        {
+          "name": "top_container",
+          "shape": "cylinder",
+          "size": [
+            0.025,
+            0.035
+          ],
+          "color": [
+            0.1,
+            0.3,
+            0.8,
+            1.0
+          ],
+          "pos": [
+            0.48,
+            0.0,
+            0.135
+          ],
+          "mass": 0.03,
+          "movable": true
+        }
+      ]
+    },
+    "gemini_waypoints": [
+      {
+        "xyz": [
+          0.48,
+          0.0,
+          0.275
+        ],
+        "gripper": "open",
+        "hold": 6,
+        "label": "Approach"
+      },
+      {
+        "xyz": [
+          0.48,
+          0.0,
+          0.138
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "label": "Descend"
+      },
+      {
+        "xyz": [
+          0.48,
+          0.0,
+          0.138
+        ],
+        "gripper": "closed",
+        "hold": 22,
+        "label": "Grasp"
+      },
+      {
+        "xyz": [
+          0.48,
+          0.0,
+          0.26
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "label": "Lift"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.12,
+          0.26
+        ],
+        "gripper": "closed",
+        "hold": 10,
+        "label": "Move"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.12,
+          0.035
+        ],
+        "gripper": "closed",
+        "hold": 10,
+        "label": "Place"
+      },
+      {
+        "xyz": [
+          0.48,
+          -0.12,
+          0.035
+        ],
+        "gripper": "open",
+        "hold": 15,
+        "label": "Release"
+      }
+    ],
+    "target_object": "top_container",
+    "destination": "hold_midair",
+    "relative_phases": [
+      {
+        "phase": "approach",
+        "ref": "top_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "gripper": "open",
+        "hold": 6,
+        "note": "Hover above container"
+      },
+      {
+        "phase": "descend",
+        "ref": "top_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "note": "Lower fingers around container"
+      },
+      {
+        "phase": "grasp",
+        "ref": "top_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "closed",
+        "hold": 22,
+        "note": "Firm grasp"
+      },
+      {
+        "phase": "lift",
+        "ref": "top_container",
+        "offset": [
+          0.0,
+          0.0,
+          0.125
+        ],
+        "gripper": "closed",
+        "hold": 8,
+        "note": "Lift container up"
+      },
+      {
+        "phase": "move",
+        "ref": "top_container",
+        "offset": [
+          0.0,
+          -0.12,
+          0.125
+        ],
+        "gripper": "closed",
+        "hold": 10,
+        "note": "Shift position sideways"
+      },
+      {
+        "phase": "place",
+        "ref": "top_container",
+        "offset": [
+          0.0,
+          -0.12,
+          -0.1
+        ],
+        "gripper": "closed",
+        "hold": 10,
+        "note": "Lower to table surface"
+      },
+      {
+        "phase": "release",
+        "ref": "top_container",
+        "offset": [
+          0.0,
+          -0.12,
+          -0.1
+        ],
+        "gripper": "open",
+        "hold": 15,
+        "note": "Open gripper to release container"
+      }
+    ],
+    "generalization_rule": "Maintain relative offsets from the container's current center position regardless of its absolute coordinates on the workspace.",
+    "constraints": [
+      {
+        "op": "z_above",
+        "object": "top_container",
+        "value": 0.135
+      },
+      {
+        "op": "gripper_state",
+        "object": "top_container",
+        "value": "closed"
+      }
+    ],
+    "teacher_model": "gemini-2.5-flash",
+    "teacher_latency_ms": 12089,
+    "source_type": "real_world_video",
+    "created_at": 1798805306
+  },
+  {
+    "id": "video-skill-1798802080601",
+    "name": "Pick and hold gold cube",
+    "task_id": "cube_sort",
+    "instruction": "The human picks up a round jar/container from the table surface and holds it in their hand.",
+    "description": "The robot approaches, grasps, and holds the gold cube mid-air, mirroring the human picking up the jar.",
+    "human_video_summary": "The human picks up a round jar/container from the table surface and holds it in their hand.",
+    "target_object": "gold_cube",
+    "destination": "hold_midair",
+    "relative_phases": [
+      {
+        "phase": "approach",
+        "ref": "gold_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.12
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "note": "Hover above gold cube"
+      },
+      {
+        "phase": "descend",
+        "ref": "gold_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "note": "Lower onto gold cube"
+      },
+      {
+        "phase": "grasp",
+        "ref": "gold_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "closed",
+        "hold": 20,
+        "note": "Close gripper firmly on gold cube"
+      },
+      {
+        "phase": "lift",
+        "ref": "gold_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.18
+        ],
+        "gripper": "closed",
+        "hold": 15,
+        "note": "Lift gold cube into mid-air"
+      }
+    ],
+    "generalization_rule": "Adjust starting coordinates relative to the current position of the gold cube.",
+    "constraints": [
+      {
+        "op": "z_above",
+        "object": "gold_cube",
+        "value": 0.15
+      },
+      {
+        "op": "gripper_state",
+        "value": "closed"
+      }
+    ],
+    "teacher_model": "gemini-2.5-flash",
+    "teacher_latency_ms": 9288,
+    "source_type": "real_world_video",
+    "created_at": 1798802080
+  },
+  {
+    "id": "video-skill-1798801413066",
+    "name": "Pick and hold cube midair",
+    "task_id": "cube_sort",
+    "instruction": "The human picks up a small jar and holds it firmly in mid-air.",
+    "description": "Replicate the human demonstration by picking up the red cube and holding it in mid-air.",
+    "human_video_summary": "The human picks up a small jar and holds it firmly in mid-air.",
+    "target_object": "red_cube",
+    "destination": "hold_midair",
+    "relative_phases": [
+      {
+        "phase": "approach",
+        "ref": "red_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "gripper": "open",
+        "hold": 15,
+        "note": "Hover above red cube"
+      },
+      {
+        "phase": "descend",
+        "ref": "red_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "open",
+        "hold": 15,
+        "note": "Lower onto red cube"
+      },
+      {
+        "phase": "grasp",
+        "ref": "red_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "closed",
+        "hold": 25,
+        "note": "Close gripper firmly on red cube"
+      },
+      {
+        "phase": "lift",
+        "ref": "red_cube",
+        "offset": [
+          0.0,
+          0.0,
+          0.24
+        ],
+        "gripper": "closed",
+        "hold": 15,
+        "note": "Lift red cube into mid-air"
+      }
+    ],
+    "generalization_rule": "Adapt approach and lift offsets relative to the updated red cube position.",
+    "constraints": [
+      {
+        "op": "z_above",
+        "object": "red_cube",
+        "value": 0.16
+      },
+      {
+        "op": "gripper_state",
+        "value": "closed"
+      }
+    ],
+    "teacher_model": "gemini-2.5-flash",
+    "teacher_latency_ms": 3636,
+    "source_type": "real_world_video",
+    "created_at": 1798801413
+  },
+  {
+    "id": "skill-1798800240698",
+    "name": "Sort Red Cube into Bin",
+    "task_id": "cube_sort",
+    "instruction": "Complete Cube Sorting",
+    "description": "Pick up the red cube and place it inside the target bin.",
+    "target_object": "red_cube",
+    "destination": "binPos",
+    "relative_phases": [
+      {
+        "phase": "approach",
+        "ref": "target_object",
+        "offset": [
+          0.0,
+          0.0,
+          0.13
+        ],
+        "gripper": "open",
+        "hold": 4,
+        "note": "Position end-effector above the red cube"
+      },
+      {
+        "phase": "descend",
+        "ref": "target_object",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "open",
+        "hold": 4,
+        "note": "Lower onto the red cube"
+      },
+      {
+        "phase": "grasp",
+        "ref": "target_object",
+        "offset": [
+          0.0,
+          0.0,
+          0.003
+        ],
+        "gripper": "closed",
+        "hold": 15,
+        "note": "Close gripper to secure the red cube"
+      },
+      {
+        "phase": "lift",
+        "ref": "target_object",
+        "offset": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "gripper": "closed",
+        "hold": 4,
+        "note": "Lift the red cube vertically"
+      },
+      {
+        "phase": "transport",
+        "ref": "destination",
+        "offset": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "gripper": "closed",
+        "hold": 4,
+        "note": "Move above the target bin"
+      },
+      {
+        "phase": "place",
+        "ref": "destination",
+        "offset": [
+          0.0,
+          0.0,
+          0.08
+        ],
+        "gripper": "closed",
+        "hold": 4,
+        "note": "Lower into the target bin"
+      },
+      {
+        "phase": "release",
+        "ref": "destination",
+        "offset": [
+          0.0,
+          0.0,
+          0.08
+        ],
+        "gripper": "open",
+        "hold": 10,
+        "note": "Open gripper to release the red cube"
+      },
+      {
+        "phase": "retreat",
+        "ref": "destination",
+        "offset": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "gripper": "open",
+        "hold": 4,
+        "note": "Retreat vertically from the bin"
+      }
+    ],
+    "generalization_rule": "Compute relative waypoints by adding fixed offsets directly to the dynamic coordinates of the red cube and bin.",
+    "constraints": [
+      {
+        "op": "xy_near",
+        "object": "red_cube",
+        "target": "binPos",
+        "tol": 0.13
+      }
+    ],
+    "teacher_model": "gemini-2.5-flash",
+    "source_episode_id": null,
+    "created_at": 1798800240
+  }
+]
