@@ -71,8 +71,10 @@ class PandaGhostEnv:
 
     def __init__(self, width: int = 960, height: int = 540, task_id: str = "cube_sort") -> None:
         self.lock = threading.Lock()
-        self.width = width
-        self.height = height
+        self._is_osmesa = os.environ.get("MUJOCO_GL", "").lower() == "osmesa"
+        # Software OSMesa on Cloud Run CPU runs 4-5x faster at 640x360 without 2048px software shadows
+        self.width = min(width, 640) if self._is_osmesa else width
+        self.height = min(height, 360) if self._is_osmesa else height
         self.task_id = task_id if task_id in TASK_SCENES else "cube_sort"
         self.camera_name = "front_cam"
         self.mirror_enabled = True
@@ -132,6 +134,9 @@ class PandaGhostEnv:
 
         # NEVER touch EGL / mujoco.Renderer here — defer recreation to step_and_render() on the dedicated EGL thread!
         self.model = mujoco.MjModel.from_xml_path(scene_cfg["xml"])
+        if self._is_osmesa:
+            self.model.vis.quality.shadowsize = 0
+            self.model.vis.quality.offsamples = 0
         self.data = mujoco.MjData(self.model)
         self._renderer_dirty = True
 
@@ -1153,9 +1158,12 @@ class PandaGhostEnv:
                 self._renderer_dirty = False
 
             self.renderer.update_scene(self.data, camera=self.camera_name)
+            if self._is_osmesa:
+                self.renderer.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = 0
+                self.renderer.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = 0
             rgb = self.renderer.render()
             buf = io.BytesIO()
-            Image.fromarray(rgb).save(buf, format="JPEG", quality=74)
+            Image.fromarray(rgb).save(buf, format="JPEG", quality=68 if self._is_osmesa else 74)
             jpeg_bytes = buf.getvalue()
 
             telemetry = {
